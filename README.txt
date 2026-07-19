@@ -1,47 +1,40 @@
-=== Proyecto de Minimización de Polarización (MinPol) ===
+=== Polarization Minimization Project (MinPol) ===
 ADA II - Universidad del Valle
-
-INTEGRANTES:
+TEAM MEMBERS:
   - Felipe Garcia - 2343105
   - Jhoan Fernandez - 2222772
-
-DESCRIPCIÓN DE ARCHIVOS:
-- Proyecto.mzn          : Modelo en MiniZinc que resuelve el problema (incluye restricción de máximo de movimientos, maxM).
-- ProyectoGUIFuentes/   : Contiene el código fuente de la interfaz gráfica.
-    - gui.py            : Interfaz gráfica con Tkinter.
-    - engine.py         : Lógica de generación de .dzn y ejecución de MiniZinc.
-    - utils.py          : Utilidades para parsear archivos .pca y salidas.
-    - validator.py      : Verificación de restricciones a partir de la salida.
-- DatosProyecto/        : Archivos .pca de prueba (incluye el ejemplo del proyecto).
-- MisInstancias/        : 5 instancias generadas para retar a otros proyectos.
-
-FORMATO DE ENTRADA (.mpl / .pca):
-  Línea 1: n
-  Línea 2: m
-  Línea 3: p (m enteros, separados por comas)
-  Línea 4: v (m reales, separados por comas)
-  Línea 5: ce (m reales, separados por comas)
-  Líneas 6..(5+m): matriz c, una fila por línea
-  Línea (6+m): ct (costo total máximo)
-  Línea (7+m): maxM (máximo número de movimientos permitidos)
-
-INSTRUCCIONES PARA EJECUTAR LA APLICACIÓN:
-1. Asegurarse de tener instalado MiniZinc y que el comando "minizinc" esté en el PATH,
-   y que el solver Gecode esté disponible (verificar con: minizinc --solvers).
-2. IMPORTANTE: ejecutar el programa desde el directorio raíz del proyecto (donde está
-   Proyecto.mzn), NO desde dentro de ProyectoGUIFuentes/, ya que engine.py usa rutas
-   relativas ("Proyecto.mzn" y "DatosProyecto.dzn") que se resuelven respecto al
-   directorio desde el que se lanza el comando.
-3. Ejecutar desde terminal, parado en la raíz del proyecto:
+FILE DESCRIPTION:
+- Proyecto.mzn          : MiniZinc model that solves the problem (includes the maximum-moves constraint, maxM).
+- ProyectoGUIFuentes/   : Contains the graphical interface source code.
+    - gui.py            : Graphical interface built with Tkinter.
+    - engine.py         : Logic for generating .dzn files and running MiniZinc.
+    - utils.py          : Utilities for parsing .pca files and outputs.
+    - validator.py      : Constraint verification based on the output.
+- DatosProyecto/        : Test .pca files (includes the project's example).
+- MisInstancias/        : 5 instances generated to challenge other projects.
+INPUT FORMAT (.mpl / .pca):
+  Line 1: n
+  Line 2: m
+  Line 3: p (m integers, comma-separated)
+  Line 4: v (m real numbers, comma-separated)
+  Line 5: ce (m real numbers, comma-separated)
+  Lines 6..(5+m): matrix c, one row per line
+  Line (6+m): ct (maximum total cost)
+  Line (7+m): maxM (maximum number of moves allowed)
+INSTRUCTIONS TO RUN THE APPLICATION:
+1. Make sure MiniZinc is installed and the "minizinc" command is available in the PATH,
+   and that the Gecode solver is available (verify with: minizinc --solvers).
+2. IMPORTANT: run the program from the project's root directory (where Proyecto.mzn
+   is located), NOT from inside ProyectoGUIFuentes/, since engine.py uses relative
+   paths ("Proyecto.mzn" and "DatosProyecto.dzn") that are resolved relative to the
+   directory from which the command is launched.
+3. Run from a terminal, positioned at the project root:
      python ProyectoGUIFuentes/gui.py
-4. En la interfaz:
-   - Cargar un archivo .pca usando el botón "Cargar archivo .pca", o
-   - Usar "Cargar ejemplo del proyecto" para probar con los datos del enunciado.
-   - También se pueden ingresar datos manualmente (incluyendo maxM).
-5. Hacer clic en "Ejecutar MiniZinc".
-6. Los resultados y la verificación de restricciones aparecerán en el panel derecho.
-
-VIDEO EXPLICATORIO:
-
-
-FECHA DE ENTREGA: 22 de julio de 2026
+4. In the interface:
+   - Load a .pca file using the "Load .pca file" button, or
+   - Use "Load project example" to test with the data from the assignment statement.
+   - Data can also be entered manually (including maxM).
+5. Click "Run MiniZinc".
+6. The results and constraint verification will appear in the right-hand panel.
+EXPLANATORY VIDEO:
+DUE DATE: July 22, 2026
